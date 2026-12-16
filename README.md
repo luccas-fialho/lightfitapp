@@ -1,4 +1,4 @@
-# Light Fitness - Sistema de Gestão de Fichas de Treino Digitais - [preview](https://lightfitnessapp.vercel.app)
+# Light Fitness - Sistema de Gestão de Fichas de Treino Digitais
 
 Este projeto consiste em uma plataforma web progressiva (PWA) desenvolvida para a digitalização e gestão de fichas de musculação da Academia Light Fitness. O sistema foi concebido como parte das Práticas Extensionistas do curso de Análise e Desenvolvimento de Sistemas da PUCPR, visando substituir métodos físicos de controle por uma interface digital eficiente tanto para treinadores quanto para alunos.
 
@@ -69,7 +69,7 @@ Para executar o projeto localmente siga as instruções abaixo:
 - Clone o repositório:
 
 ```sh
-git clone https://github.com/luccas-fialho/extension-project-2.git
+git clone https://github.com/luccas-fialho/lightfitapp.git
 ```
 
 - Instale as dependências:

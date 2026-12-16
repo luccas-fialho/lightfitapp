@@ -3,13 +3,18 @@
 import { WorkoutService, CreateWorkoutInput } from "@/services/workout.service";
 import { ExerciseService } from "@/services/exercise.service";
 import { revalidatePath } from "next/cache";
+import { getStudentId, getTeacher } from "@/lib/auth";
 
 export async function createWorkoutAction(data: CreateWorkoutInput) {
-  if (!data.studentId || !data.teacherId) {
+  const teacher = await getTeacher();
+  if (!teacher) throw new Error("Sessão expirada");
+
+  if (!data.studentId) {
     throw new Error("Faltam dados de identificação");
   }
 
-  await WorkoutService.createProgram(data);
+  // a ficha fica no nome de quem está logado, não de um id vindo do navegador
+  await WorkoutService.createProgram({ ...data, teacherId: teacher.id });
 
   revalidatePath("/dashboard/alunos", "layout");
   revalidatePath("/dashboard/alunos");
@@ -18,7 +23,8 @@ export async function createWorkoutAction(data: CreateWorkoutInput) {
 }
 
 export async function finishWorkoutAction(prevState: any, formData: FormData) {
-  const studentId = formData.get("studentId") as string;
+  // o aluno vem do cookie do login, não do formulário
+  const studentId = await getStudentId();
   const splitId = formData.get("splitId") as string;
 
   if (!studentId || !splitId) {
@@ -26,6 +32,11 @@ export async function finishWorkoutAction(prevState: any, formData: FormData) {
   }
 
   try {
+    const program = await WorkoutService.getProgramByStudentId(studentId);
+    if (!program?.splits.some((split) => split.id === splitId)) {
+      return { success: false, error: "Este treino não é da sua ficha." };
+    }
+
     await WorkoutService.finishSplit(studentId, splitId);
 
     revalidatePath("/alunos/treino");
@@ -41,11 +52,15 @@ export async function finishWorkoutAction(prevState: any, formData: FormData) {
 }
 
 export async function deleteWorkoutAction(studentId: string) {
+  if (!(await getTeacher())) throw new Error("Sessão expirada");
+
   await WorkoutService.deleteProgram(studentId);
   revalidatePath("/dashboard/alunos");
 }
 
 export async function createExerciseAction(name: string, muscleGroup: string) {
+  if (!(await getTeacher())) return null;
+
   try {
     const newExercise = await ExerciseService.create(name, muscleGroup);
     return newExercise;

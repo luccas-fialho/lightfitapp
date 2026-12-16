@@ -88,7 +88,7 @@ export default async function TreinoPage() {
               ))}
 
               <div className="pt-4 border-t border-gray-800/50 mt-4">
-                <FinishWorkoutForm studentId={studentId} splitId={split.id} />
+                <FinishWorkoutForm splitId={split.id} />
               </div>
             </div>
           </details>
