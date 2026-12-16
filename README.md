@@ -1,5 +1,7 @@
 # Light Fitness - Sistema de Gestão de Fichas de Treino Digitais
 
+**Português** · [English](README.en.md)
+
 Este projeto consiste em uma plataforma web progressiva (PWA) desenvolvida para a digitalização e gestão de fichas de musculação da Academia Light Fitness. O sistema foi concebido como parte das Práticas Extensionistas do curso de Análise e Desenvolvimento de Sistemas da PUCPR, visando substituir métodos físicos de controle por uma interface digital eficiente tanto para treinadores quanto para alunos.
 
 ## Contexto do Projeto
