@@ -2,8 +2,13 @@
 
 import { StudentService } from "@/services/student.service";
 import { revalidatePath } from "next/cache";
+import { getTeacher } from "@/lib/auth";
+
+const SESSION_EXPIRED = "Sua sessão expirou. Entre de novo no painel.";
 
 export async function createStudentAction(formData: FormData) {
+  if (!(await getTeacher())) return;
+
   const name = formData.get("name") as string;
 
   if (!name) return;
@@ -14,6 +19,8 @@ export async function createStudentAction(formData: FormData) {
 }
 
 export async function deleteStudentAction(id: string) {
+  if (!(await getTeacher())) return { success: false, error: SESSION_EXPIRED };
+
   try {
     await StudentService.delete(id);
 
@@ -34,6 +41,8 @@ export async function updateStudentAction(
   name: string,
   registration: string,
 ) {
+  if (!(await getTeacher())) return { success: false, error: SESSION_EXPIRED };
+
   try {
     const existingStudent =
       await StudentService.getByRegistration(registration);

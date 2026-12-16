@@ -20,6 +20,12 @@ export async function loginTeacher(prevState: any, formData: FormData) {
     return { error: "Credenciais inválidas. Tente novamente." };
   }
 
+  const teacher = await StudentService.getByEmail(email);
+  if (teacher?.role !== "TEACHER") {
+    await supabase.auth.signOut();
+    return { error: "Credenciais inválidas. Tente novamente." };
+  }
+
   redirect("/dashboard/alunos");
 }
 

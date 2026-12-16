@@ -4,13 +4,7 @@ import { useActionState, useEffect } from "react";
 import { finishWorkoutAction } from "@/app/actions/workout";
 import { useRouter } from "next/navigation";
 
-export function FinishWorkoutForm({
-  studentId,
-  splitId,
-}: {
-  studentId: string;
-  splitId: string;
-}) {
+export function FinishWorkoutForm({ splitId }: { splitId: string }) {
   const router = useRouter();
   const [state, formAction, isPending] = useActionState(
     finishWorkoutAction,
@@ -25,8 +19,7 @@ export function FinishWorkoutForm({
 
   return (
     <form action={formAction} className="mt-2 space-y-2">
-      {/* Estes inputs invisíveis é que enviam os IDs para o formData da Action */}
-      <input type="hidden" name="studentId" value={studentId} />
+      {/* O aluno vem do cookie do login; o formulário só diz qual treino foi feito */}
       <input type="hidden" name="splitId" value={splitId} />
 
       <button
